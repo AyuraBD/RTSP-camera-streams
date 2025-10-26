@@ -1,0 +1,115 @@
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(20px, -20px) rotate(5deg); }
+  50% { transform: translate(-10px, 10px) rotate(-5deg); }
+  75% { transform: translate(15px, 5px) rotate(3deg); }
+}
+
+@keyframes pulse-border {
+  0%, 100% { 
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.5),
+                  0 0 40px rgba(59, 130, 246, 0.3),
+                  0 0 60px rgba(59, 130, 246, 0.2);
+      border-color: rgba(59, 130, 246, 0.8);
+  }
+  50% { 
+      box-shadow: 0 0 30px rgba(14, 165, 233, 0.7),
+                  0 0 60px rgba(14, 165, 233, 0.5),
+                  0 0 90px rgba(14, 165, 233, 0.3);
+      border-color: rgba(14, 165, 233, 1);
+  }
+}
+
+@keyframes wave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.floating-logo {
+  animation: float linear infinite;
+  opacity: 0.6;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.floating-logo:hover {
+  opacity: 1;
+  transform: scale(1.1) !important;
+}
+
+.camera-card {
+  animation: pulse-border 3s ease-in-out infinite;
+  border: 3px solid;
+  transition: transform 0.3s ease;
+}
+
+.camera-card:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  animation: fadeIn 0.3s;
+}
+  #videoModal {
+      transition: opacity 0.3s ease;
+    }
+
+.modal.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.wave-text {
+  animation: wave 2s ease-in-out infinite;
+}
+
+/* Randomize animation durations */
+.floating-logo:nth-child(1) { animation-duration: 15s; }
+.floating-logo:nth-child(2) { animation-duration: 20s; }
+.floating-logo:nth-child(3) { animation-duration: 18s; }
+.floating-logo:nth-child(4) { animation-duration: 22s; }
+.floating-logo:nth-child(5) { animation-duration: 17s; }
+.floating-logo:nth-child(6) { animation-duration: 19s; }
+.floating-logo:nth-child(7) { animation-duration: 21s; }
+.floating-logo:nth-child(8) { animation-duration: 16s; }
+.floating-logo:nth-child(9) { animation-duration: 23s; }
+.floating-logo:nth-child(10) { animation-duration: 18s; }
+.floating-logo:nth-child(11) { animation-duration: 20s; }
+.floating-logo:nth-child(12) { animation-duration: 19s; }
+
+.ocean-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.beach-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.3" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,165.3C1248,171,1344,149,1392,138.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+  background-size: cover;
+  animation: wave 10s linear infinite;
+}
